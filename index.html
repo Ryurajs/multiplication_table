@@ -316,10 +316,6 @@
             font-weight: bold;
         }
         
-        .limit-controls {
-            display: none; /* Hidden by default, will show in dropdown */
-        }
-        
         .game-type {
             display: none;
         }
@@ -333,41 +329,102 @@
         .question-area {
             background: linear-gradient(145deg, #f8fbff, #f0f7ff);
             border-radius: 20px;
-            padding: 30px;
+            padding: 0;
             text-align: center;
-            margin-bottom: 0;
             border: 3px dashed #6a11cb;
             flex-shrink: 0;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
         
-        .question {
+        .display-container {
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .question-wrapper {
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .answer-wrapper {
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            display: none;
+        }
+        
+        .question-item {
             font-size: 3.2rem;
             color: #6a11cb;
-            margin-bottom: 25px;
             font-weight: bold;
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            text-align: center;
+            line-height: 1.2;
+            padding: 5px 0;
         }
         
-        .answer-area {
+        .reverse-question-item {
+            font-size: 3.2rem;
+            color: #6a11cb;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            padding: 5px 0;
+            border-top: 2px dashed rgba(106, 17, 203, 0.2);
+            border-bottom: 2px dashed rgba(106, 17, 203, 0.2);
+            background: rgba(106, 17, 203, 0.02);
+        }
+        
+        .answer-item {
             font-size: 3.2rem;
             color: #2e7d32;
-            margin-bottom: 25px;
             font-weight: bold;
-            min-height: 70px;
+            text-align: center;
+            line-height: 1.2;
+            padding: 5px 0;
+        }
+        
+        .reverse-answer-item {
+            font-size: 3.2rem;
+            color: #2e7d32;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            padding: 5px 0;
+            border-top: 2px dashed rgba(46, 125, 50, 0.2);
+            border-bottom: 2px dashed rgba(46, 125, 50, 0.2);
+            background: rgba(46, 125, 50, 0.02);
+        }
+        
+        .button-container {
+            height: 60px;
+            padding: 0 20px 20px 20px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            display: none;
         }
         
         .show-answer-btn {
             background: linear-gradient(145deg, #2196F3, #0D47A1);
             color: white;
             width: 100%;
-            padding: 18px;
+            padding: 15px;
             border: none;
             border-radius: 15px;
             font-size: 1.2rem;
@@ -578,19 +635,47 @@
                 gap: 10px;
             }
             
-            .question, .answer-area {
+            .question-area {
+                height: 240px;
+            }
+            
+            .display-container {
+                height: 180px;
+            }
+            
+            .question-item, .answer-item, .reverse-question-item, .reverse-answer-item {
                 font-size: 2.5rem;
+            }
+            
+            .button-container {
+                height: 60px;
+            }
+            
+            .show-answer-btn {
+                padding: 12px;
+                font-size: 1rem;
             }
         }
         
         @media (max-height: 800px) {
             .question-area {
-                padding: 20px;
+                height: 240px;
             }
             
-            .question, .answer-area {
-                font-size: 2.5rem;
-                margin-bottom: 20px;
+            .display-container {
+                height: 180px;
+            }
+            
+            .question-item, .answer-item, .reverse-question-item, .reverse-answer-item {
+                font-size: 2.8rem;
+            }
+            
+            .button-container {
+                height: 60px;
+            }
+            
+            .show-answer-btn {
+                padding: 12px;
             }
             
             .progress-card {
@@ -652,12 +737,23 @@
                     </div>
                     
                     <div class="question-area">
-                        <div class="question" id="random-question">11 × 1 = ?</div>
-                        <div class="answer-area" id="random-answer">11 × 1 = 11</div>
+                        <div class="display-container">
+                            <div class="question-wrapper" id="random-question-wrapper">
+                                <div class="question-item" id="random-main-question">3 × 9 = ?</div>
+                                <div class="reverse-question-item" id="random-reverse-question">9 × 3 = ?</div>
+                            </div>
+                            
+                            <div class="answer-wrapper" id="random-answer-wrapper">
+                                <div class="answer-item" id="random-main-answer">3 × 9 = 27</div>
+                                <div class="reverse-answer-item" id="random-reverse-answer">9 × 3 = 27</div>
+                            </div>
+                        </div>
                         
-                        <button class="show-answer-btn" id="random-show-answer-btn">
-                            <i class="fas fa-eye"></i> SHOW ANSWER
-                        </button>
+                        <div class="button-container">
+                            <button class="show-answer-btn" id="random-show-answer-btn">
+                                <i class="fas fa-eye"></i> SHOW ANSWER
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
@@ -717,7 +813,7 @@
                     
                     <div style="margin-top: auto; text-align: center; font-size: 1rem; color: #666; padding: 15px;">
                         <i class="fas fa-lightbulb" style="color: #FF9800;"></i>
-                        <span style="margin-left: 8px;">Select multiple tables for mixed practice!</span>
+                        <span style="margin-left: 8px;">Practice both ways to master multiplication!</span>
                     </div>
                 </div>
             </div>
@@ -737,12 +833,23 @@
                     </div>
                     
                     <div class="question-area">
-                        <div class="question" id="flash-question">11 × 1 = ?</div>
-                        <div class="answer-area" id="flash-answer">11 × 1 = 11</div>
+                        <div class="display-container">
+                            <div class="question-wrapper" id="flash-question-wrapper">
+                                <div class="question-item" id="flash-main-question">3 × 9 = ?</div>
+                                <div class="reverse-question-item" id="flash-reverse-question">9 × 3 = ?</div>
+                            </div>
+                            
+                            <div class="answer-wrapper" id="flash-answer-wrapper">
+                                <div class="answer-item" id="flash-main-answer">3 × 9 = 27</div>
+                                <div class="reverse-answer-item" id="flash-reverse-answer">9 × 3 = 27</div>
+                            </div>
+                        </div>
                         
-                        <button class="show-answer-btn" id="flash-show-answer-btn">
-                            <i class="fas fa-eye"></i> SHOW ANSWER
-                        </button>
+                        <div class="button-container">
+                            <button class="show-answer-btn" id="flash-show-answer-btn">
+                                <i class="fas fa-eye"></i> SHOW ANSWER
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -759,6 +866,7 @@
         // Random Game State
         const randomGameState = {
             selectedTables: new Set([11]), // Default selected table
+            currentTable: 11,
             currentMultiplier: 1,
             score: 0,
             correctAnswers: 0,
@@ -788,8 +896,12 @@
         
         // DOM Elements - Random Game
         const randomTableSelector = document.getElementById('random-table-selector');
-        const randomQuestionElement = document.getElementById('random-question');
-        const randomAnswerElement = document.getElementById('random-answer');
+        const randomQuestionWrapper = document.getElementById('random-question-wrapper');
+        const randomAnswerWrapper = document.getElementById('random-answer-wrapper');
+        const randomMainQuestion = document.getElementById('random-main-question');
+        const randomReverseQuestion = document.getElementById('random-reverse-question');
+        const randomMainAnswer = document.getElementById('random-main-answer');
+        const randomReverseAnswer = document.getElementById('random-reverse-answer');
         const randomShowAnswerBtn = document.getElementById('random-show-answer-btn');
         const randomSelectedInfo = document.getElementById('selected-tables-info');
         
@@ -804,8 +916,12 @@
         
         // DOM Elements - Flash Game
         const flashTableSelector = document.getElementById('flash-table-selector');
-        const flashQuestionElement = document.getElementById('flash-question');
-        const flashAnswerElement = document.getElementById('flash-answer');
+        const flashQuestionWrapper = document.getElementById('flash-question-wrapper');
+        const flashAnswerWrapper = document.getElementById('flash-answer-wrapper');
+        const flashMainQuestion = document.getElementById('flash-main-question');
+        const flashReverseQuestion = document.getElementById('flash-reverse-question');
+        const flashMainAnswer = document.getElementById('flash-main-answer');
+        const flashReverseAnswer = document.getElementById('flash-reverse-answer');
         const flashShowAnswerBtn = document.getElementById('flash-show-answer-btn');
         
         // Initialize the games
@@ -995,31 +1111,29 @@
             // Pick random table from selected tables
             const randomTableIndex = Math.floor(Math.random() * selectedTables.length);
             const table = selectedTables[randomTableIndex];
+            randomGameState.currentTable = table;
             
             // Generate random multiplier within global limits
             const multiplier = Math.floor(Math.random() * (globalLimits.maxLimit - globalLimits.minLimit + 1)) + globalLimits.minLimit;
             
             randomGameState.currentMultiplier = multiplier;
             
-            // Update question
-            randomQuestionElement.textContent = `${table} × ${multiplier} = ?`;
+            // Update main question (table × multiplier)
+            randomMainQuestion.textContent = `${table} × ${multiplier} = ?`;
             
-            // Update answer (hidden)
+            // Update reverse question (multiplier × table) - SAME DESIGN as main question
+            randomReverseQuestion.textContent = `${multiplier} × ${table} = ?`;
+            
+            // Update answers
             const answer = table * multiplier;
-            randomAnswerElement.textContent = `${table} × ${multiplier} = ${answer}`;
+            randomMainAnswer.textContent = `${table} × ${multiplier} = ${answer}`;
+            randomReverseAnswer.textContent = `${multiplier} × ${table} = ${answer}`;
             
             // Reset answer shown state
             randomGameState.isAnswerShown = false;
-            randomAnswerElement.style.display = 'none';
-            randomQuestionElement.style.display = 'flex';
+            randomAnswerWrapper.style.display = 'none';
+            randomQuestionWrapper.style.display = 'block';
             randomShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW ANSWER';
-            
-            // Add animation
-            randomQuestionElement.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                randomQuestionElement.style.transform = 'scale(1)';
-                randomQuestionElement.style.transition = 'transform 0.3s';
-            }, 50);
         }
         
         // Generate a new question for Flash Game
@@ -1028,45 +1142,36 @@
             const multiplier = Math.floor(Math.random() * (globalLimits.maxLimit - globalLimits.minLimit + 1)) + globalLimits.minLimit;
             
             flashGameState.currentMultiplier = multiplier;
+            const table = flashGameState.currentTable;
             
-            // Update question
-            flashQuestionElement.textContent = `${flashGameState.currentTable} × ${multiplier} = ?`;
+            // Update main question (table × multiplier)
+            flashMainQuestion.textContent = `${table} × ${multiplier} = ?`;
             
-            // Update answer
-            const answer = flashGameState.currentTable * multiplier;
-            flashAnswerElement.textContent = `${flashGameState.currentTable} × ${multiplier} = ${answer}`;
+            // Update reverse question (multiplier × table) - SAME DESIGN as main question
+            flashReverseQuestion.textContent = `${multiplier} × ${table} = ?`;
+            
+            // Update answers
+            const answer = table * multiplier;
+            flashMainAnswer.textContent = `${table} × ${multiplier} = ${answer}`;
+            flashReverseAnswer.textContent = `${multiplier} × ${table} = ${answer}`;
             
             // Reset answer shown state
             flashGameState.isAnswerShown = false;
-            flashAnswerElement.style.display = 'none';
-            flashQuestionElement.style.display = 'flex';
+            flashAnswerWrapper.style.display = 'none';
+            flashQuestionWrapper.style.display = 'block';
             flashShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW ANSWER';
-            
-            // Add animation
-            flashQuestionElement.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                flashQuestionElement.style.transform = 'scale(1)';
-                flashQuestionElement.style.transition = 'transform 0.3s';
-            }, 50);
         }
         
         // Show answer in Random Game
         function showRandomAnswer() {
             if (!randomGameState.isAnswerShown) {
-                // Show answer and hide question
-                randomQuestionElement.style.display = 'none';
-                randomAnswerElement.style.display = 'flex';
+                // Show answers and hide questions
+                randomQuestionWrapper.style.display = 'none';
+                randomAnswerWrapper.style.display = 'block';
                 
                 // Change button to "Next Question"
                 randomShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT QUESTION';
                 randomGameState.isAnswerShown = true;
-                
-                // Add animation to answer
-                randomAnswerElement.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    randomAnswerElement.style.transform = 'scale(1)';
-                    randomAnswerElement.style.transition = 'transform 0.3s';
-                }, 50);
             } else {
                 // Generate next question
                 generateRandomQuestion();
@@ -1076,20 +1181,13 @@
         // Show answer in Flash Game
         function showFlashAnswer() {
             if (!flashGameState.isAnswerShown) {
-                // Show answer and hide question
-                flashQuestionElement.style.display = 'none';
-                flashAnswerElement.style.display = 'flex';
+                // Show answers and hide questions
+                flashQuestionWrapper.style.display = 'none';
+                flashAnswerWrapper.style.display = 'block';
                 
                 // Change button to "Next Question"
                 flashShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT QUESTION';
                 flashGameState.isAnswerShown = true;
-                
-                // Add animation to answer
-                flashAnswerElement.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    flashAnswerElement.style.transform = 'scale(1)';
-                    flashAnswerElement.style.transition = 'transform 0.3s';
-                }, 50);
             } else {
                 // Generate next question
                 generateFlashQuestion();
@@ -1157,7 +1255,25 @@
         }
         
         // Event Listeners for answer checking in Random Game
-        randomAnswerElement.addEventListener('click', () => {
+        randomMainAnswer.addEventListener('click', () => {
+            if (randomGameState.isAnswerShown) {
+                // Count as correct if user acknowledges the answer
+                randomGameState.correctAnswers++;
+                randomGameState.score += 10;
+                randomGameState.totalQuestions++;
+                updateRandomProgress();
+                createConfetti();
+                
+                // Show completion message
+                randomCompletionMessage.style.display = 'block';
+                setTimeout(() => {
+                    randomCompletionMessage.style.display = 'none';
+                }, 2000);
+            }
+        });
+        
+        // Also allow clicking on reverse answer
+        randomReverseAnswer.addEventListener('click', () => {
             if (randomGameState.isAnswerShown) {
                 // Count as correct if user acknowledges the answer
                 randomGameState.correctAnswers++;
