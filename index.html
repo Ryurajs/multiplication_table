@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Multiplication Game</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -17,54 +17,63 @@
             background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
             color: #333;
             min-height: 100vh;
-            padding: 15px;
+            padding: 0;
             display: flex;
             justify-content: center;
-            align-items: center;
-            overflow: hidden;
+            align-items: flex-start;
         }
         
         .container {
             width: 100%;
-            max-width: 1200px;
-            height: calc(100vh - 30px);
+            max-width: 900px;
+            height: 100vh;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
+            padding: 10px;
+            padding-top: 70px;
         }
         
+        /* Fixed Header */
         .game-header {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 20px);
+            max-width: 900px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             background-color: white;
             border-radius: 15px;
-            padding: 15px 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            border: 4px solid rgba(255, 215, 0, 0.3);
-            position: relative;
+            padding: 12px 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            z-index: 1000;
         }
         
         .header-left {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 8px;
         }
         
         .header-title {
-            font-size: 1.8rem;
+            font-size: 1.2rem;
             font-weight: bold;
             color: #2575fc;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
         }
         
         .header-title i {
             color: #6a11cb;
             background: rgba(106, 17, 203, 0.1);
-            padding: 8px;
-            border-radius: 8px;
+            padding: 5px;
+            border-radius: 6px;
+            font-size: 1rem;
         }
         
         .hamburger-menu {
@@ -72,11 +81,11 @@
         }
         
         .hamburger-icon {
-            font-size: 2rem;
+            font-size: 1.5rem;
             color: #2575fc;
             cursor: pointer;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 6px;
+            border-radius: 6px;
             transition: all 0.3s;
         }
         
@@ -85,17 +94,18 @@
             transform: scale(1.1);
         }
         
+        /* Dropdown menu - positioned below hamburger on desktop */
         .dropdown-menu {
             position: absolute;
-            top: 60px;
+            top: 45px;
             right: 0;
             background: white;
             border-radius: 15px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             border: 3px solid #6a11cb;
-            z-index: 1000;
-            min-width: 250px;
+            z-index: 2000;
+            min-width: 280px;
             display: none;
         }
         
@@ -105,12 +115,12 @@
         }
         
         @keyframes slideDown {
-            0% { transform: translateY(-10px); opacity: 0; }
+            0% { transform: translateY(-8px); opacity: 0; }
             100% { transform: translateY(0); opacity: 1; }
         }
         
         .dropdown-title {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: #6a11cb;
             font-weight: bold;
             margin-bottom: 15px;
@@ -131,7 +141,7 @@
         .dropdown-input {
             width: 100%;
             padding: 10px;
-            border: 3px solid #2575fc;
+            border: 2px solid #2575fc;
             border-radius: 8px;
             font-size: 1rem;
             outline: none;
@@ -140,7 +150,7 @@
         
         .dropdown-input:focus {
             border-color: #6a11cb;
-            box-shadow: 0 0 10px rgba(106, 17, 203, 0.3);
+            box-shadow: 0 0 8px rgba(106, 17, 203, 0.3);
         }
         
         .dropdown-btn {
@@ -162,99 +172,124 @@
         
         .dropdown-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
         }
         
+        /* Flash and Random buttons in same line - perfectly aligned */
         .game-tabs {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            flex-shrink: 0;
         }
         
         .game-tab {
-            padding: 12px 25px;
+            padding: 8px 16px;
             background: linear-gradient(145deg, #f0f7ff, #e6f0ff);
-            border: 3px solid #2575fc;
-            border-radius: 12px;
-            font-size: 1.2rem;
+            border: 2px solid #2575fc;
+            border-radius: 8px;
+            font-size: 0.95rem;
             font-weight: bold;
             color: #2575fc;
             cursor: pointer;
             transition: all 0.3s;
+            white-space: nowrap;
+            min-width: 80px;
+            text-align: center;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .game-tab:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.3);
         }
         
         .game-tab.active {
             background: linear-gradient(145deg, #2575fc, #6a11cb);
             color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.4);
             border-color: #6a11cb;
         }
         
         .game-content {
             display: flex;
             flex: 1;
-            gap: 20px;
+            gap: 0;
+            min-height: 0;
+            margin-top: 5px;
         }
         
         .game-section {
-            flex: 2;
-            background-color: white;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-            border: 5px solid rgba(255, 215, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        
-        .progress-section {
             flex: 1;
             background-color: white;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-            border: 5px solid rgba(255, 215, 0, 0.3);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            border: 4px solid rgba(255, 215, 0, 0.3);
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
         
-        .panel-title {
-            color: #2575fc;
-            margin-bottom: 20px;
-            font-size: 1.6rem;
+        /* Mobile dropdown for table selection */
+        .mobile-table-dropdown {
+            display: none;
+            position: relative;
+            margin-bottom: 12px;
+        }
+        
+        .mobile-dropdown-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(145deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
-            border-bottom: 3px solid #f0f7ff;
-            padding-bottom: 10px;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
         
-        .panel-title i {
-            color: #6a11cb;
-            background: rgba(106, 17, 203, 0.1);
-            padding: 8px;
-            border-radius: 8px;
+        .mobile-dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid #6a11cb;
+            z-index: 100;
+            margin-top: 5px;
+            display: none;
         }
         
+        .mobile-dropdown-content.show {
+            display: block;
+        }
+        
+        /* Table selector with 5 buttons per row */
         .table-selector-container {
-            margin-bottom: 25px;
+            margin-bottom: 12px;
         }
         
         .table-selector-label {
-            font-size: 1.2rem;
+            font-size: 0.95rem;
             color: #6a11cb;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
         }
         
         .table-selector-label i {
@@ -262,42 +297,42 @@
         }
         
         .table-selector {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
             max-height: 120px;
             overflow-y: auto;
-            padding: 10px;
+            padding: 8px;
             background: linear-gradient(145deg, #f8fbff, #f0f7ff);
-            border-radius: 15px;
+            border-radius: 10px;
             border: 2px solid rgba(106, 17, 203, 0.2);
         }
         
         .table-btn {
-            padding: 10px 8px;
+            padding: 8px 2px;
             background: linear-gradient(145deg, #f0f7ff, #e6f0ff);
             border: 2px solid #2575fc;
-            border-radius: 10px;
-            font-size: 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
             font-weight: bold;
             color: #2575fc;
             cursor: pointer;
-            transition: all 0.3s;
-            min-width: 45px;
+            transition: all 0.2s;
             text-align: center;
-            flex: 0 0 auto;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
         }
         
         .table-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 10px rgba(37, 117, 252, 0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(37, 117, 252, 0.2);
         }
         
         .table-btn.active {
             background: linear-gradient(145deg, #2575fc, #6a11cb);
             color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 10px rgba(37, 117, 252, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(37, 117, 252, 0.3);
             border-color: #6a11cb;
         }
         
@@ -305,14 +340,14 @@
             background: linear-gradient(145deg, #4CAF50, #2E7D32);
             color: white;
             border-color: #4CAF50;
-            transform: translateY(-3px);
+            transform: translateY(-1px);
         }
         
         .selection-info {
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: #4CAF50;
-            margin-top: 8px;
+            margin-top: 6px;
             font-weight: bold;
         }
         
@@ -324,23 +359,24 @@
             display: flex;
             flex: 1;
             flex-direction: column;
+            min-height: 0;
         }
         
         .question-area {
             background: linear-gradient(145deg, #f8fbff, #f0f7ff);
-            border-radius: 20px;
+            border-radius: 16px;
             padding: 0;
             text-align: center;
             border: 3px dashed #6a11cb;
             flex-shrink: 0;
-            height: 280px;
+            height: 260px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
         
         .display-container {
-            height: 220px;
+            height: 180px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -348,17 +384,7 @@
             position: relative;
         }
         
-        .question-wrapper {
-            width: 100%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
+        .question-wrapper,
         .answer-wrapper {
             width: 100%;
             position: absolute;
@@ -367,55 +393,59 @@
             transform: translate(-50%, -50%);
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 12px;
+            padding: 0 12px;
+        }
+        
+        .answer-wrapper {
             display: none;
         }
         
         .question-item {
-            font-size: 3.2rem;
+            font-size: 2.8rem;
             color: #6a11cb;
             font-weight: bold;
             text-align: center;
             line-height: 1.2;
-            padding: 5px 0;
+            padding: 3px 0;
         }
         
         .reverse-question-item {
-            font-size: 3.2rem;
+            font-size: 2.8rem;
             color: #6a11cb;
             font-weight: bold;
             text-align: center;
             line-height: 1.2;
-            padding: 5px 0;
+            padding: 3px 0;
             border-top: 2px dashed rgba(106, 17, 203, 0.2);
             border-bottom: 2px dashed rgba(106, 17, 203, 0.2);
             background: rgba(106, 17, 203, 0.02);
         }
         
         .answer-item {
-            font-size: 3.2rem;
+            font-size: 2.8rem;
             color: #2e7d32;
             font-weight: bold;
             text-align: center;
             line-height: 1.2;
-            padding: 5px 0;
+            padding: 3px 0;
         }
         
         .reverse-answer-item {
-            font-size: 3.2rem;
+            font-size: 2.8rem;
             color: #2e7d32;
             font-weight: bold;
             text-align: center;
             line-height: 1.2;
-            padding: 5px 0;
+            padding: 3px 0;
             border-top: 2px dashed rgba(46, 125, 50, 0.2);
             border-bottom: 2px dashed rgba(46, 125, 50, 0.2);
             background: rgba(46, 125, 50, 0.02);
         }
         
         .button-container {
-            height: 60px;
-            padding: 0 20px 20px 20px;
+            height: 80px;
+            padding: 0 16px 12px 16px;
             display: flex;
             align-items: center;
         }
@@ -424,250 +454,274 @@
             background: linear-gradient(145deg, #2196F3, #0D47A1);
             color: white;
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             border: none;
-            border-radius: 15px;
-            font-size: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.3rem;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+            -webkit-tap-highlight-color: transparent;
         }
         
         .show-answer-btn:hover {
             background: linear-gradient(145deg, #0b7dda, #0D47A1);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
         
-        .progress-card {
-            background: linear-gradient(145deg, #f8fbff, #f0f7ff);
-            border-radius: 18px;
-            padding: 25px;
-            margin-bottom: 0;
-            border: 3px solid #e6f0ff;
-        }
-        
-        .progress-title {
+        .limit-info {
             text-align: center;
-            color: #6a11cb;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            font-weight: bold;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #666;
+            padding: 6px;
+            background: rgba(255, 152, 0, 0.1);
+            border-radius: 6px;
         }
         
-        .progress-bar-container {
-            height: 25px;
-            background-color: #f0f0f0;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 25px;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
-            border: 2px solid #e0e0e0;
+        .limit-info i {
+            color: #FF9800;
+            margin-right: 4px;
         }
         
-        .progress-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #6a11cb, #2575fc, #00b4db);
-            width: 0%;
-            transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .progress-bar-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: shine 2s infinite;
-        }
-        
-        @keyframes shine {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        
-        .stats-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        
-        .stat-item {
-            background: white;
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            border: 2px solid rgba(37, 117, 252, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .stat-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-        
-        .stat-icon {
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-        
-        .stat-label {
-            color: #6a11cb;
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 1rem;
-        }
-        
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #2575fc;
-        }
-        
-        .current-info-display {
-            text-align: center;
-            background: linear-gradient(145deg, #6a11cb, #2575fc);
-            color: white;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 15px;
-        }
-        
-        .current-info-label {
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-            opacity: 0.9;
-        }
-        
-        .current-info-value {
-            font-size: 1.2rem;
-            font-weight: bold;
+        /* Spacebar hint */
+        .spacebar-hint {
+            display: inline-block;
             background: rgba(255, 255, 255, 0.2);
-            padding: 8px;
-            border-radius: 8px;
-        }
-        
-        .completion-message {
-            text-align: center;
-            padding: 12px;
-            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
-            border-radius: 10px;
-            margin-top: 20px;
-            color: #2e7d32;
-            font-weight: bold;
-            display: none;
-        }
-        
-        .game-instruction {
-            text-align: center;
-            padding: 15px;
-            background: linear-gradient(145deg, #fff8e1, #ffecb3);
-            border-radius: 12px;
-            margin-bottom: 20px;
-            color: #ff8f00;
-            font-weight: bold;
-            font-size: 1.1rem;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
         
         /* Confetti */
         .confetti {
             position: fixed;
-            width: 15px;
-            height: 15px;
+            width: 10px;
+            height: 10px;
             background-color: #f00;
             opacity: 0.8;
             border-radius: 50%;
-            z-index: 1000;
+            z-index: 2000;
             pointer-events: none;
         }
         
-        /* Responsive adjustments */
-        @media (max-width: 1024px) {
-            .game-content {
-                flex-direction: column;
+        /* Desktop styles */
+        @media (min-width: 769px) {
+            .desktop-table-selector {
+                display: block;
             }
             
-            .game-section, .progress-section {
-                flex: none;
-            }
-            
-            .table-btn {
-                font-size: 0.9rem;
-                min-width: 40px;
+            .mobile-table-dropdown {
+                display: none;
             }
         }
         
+        /* Mobile Responsive Styles */
         @media (max-width: 768px) {
-            .game-header {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
+            .container {
+                padding-top: 60px;
+                gap: 8px;
             }
             
-            .header-left {
-                width: 100%;
-                justify-content: space-between;
+            .game-header {
+                padding: 8px 12px;
+                top: 5px;
+            }
+            
+            .header-title {
+                font-size: 1rem;
+            }
+            
+            .header-title i {
+                font-size: 0.9rem;
+                padding: 4px;
+            }
+            
+            .hamburger-icon {
+                font-size: 1.3rem;
+                padding: 4px;
+            }
+            
+            /* Dropdown positioned below hamburger on mobile */
+            .dropdown-menu {
+                position: fixed;
+                top: 60px;
+                right: 10px;
+                left: auto;
+                transform: none;
+                min-width: 250px;
+                max-width: 90%;
             }
             
             .game-tabs {
-                width: 100%;
-                justify-content: center;
+                gap: 4px;
             }
             
             .game-tab {
-                padding: 10px 15px;
-                font-size: 1.1rem;
-                flex: 1;
+                padding: 6px 10px;
+                font-size: 0.8rem;
+                min-width: 65px;
+                height: 32px;
             }
             
-            .stats-container {
-                grid-template-columns: 1fr;
-                gap: 10px;
+            /* Hide desktop table selector on mobile */
+            .desktop-table-selector {
+                display: none;
+            }
+            
+            /* Show mobile dropdown */
+            .mobile-table-dropdown {
+                display: block;
+            }
+            
+            .game-section {
+                padding: 12px;
             }
             
             .question-area {
-                height: 240px;
+                height: 220px;
             }
             
             .display-container {
-                height: 180px;
+                height: 140px;
             }
             
-            .question-item, .answer-item, .reverse-question-item, .reverse-answer-item {
-                font-size: 2.5rem;
+            .question-item,
+            .reverse-question-item,
+            .answer-item,
+            .reverse-answer-item {
+                font-size: 2.2rem;
+            }
+            
+            .question-wrapper,
+            .answer-wrapper {
+                gap: 8px;
             }
             
             .button-container {
-                height: 60px;
+                height: 70px;
+                padding: 0 12px 8px 12px;
             }
             
             .show-answer-btn {
-                padding: 12px;
-                font-size: 1rem;
+                padding: 14px;
+                font-size: 1.1rem;
+            }
+            
+            .spacebar-hint {
+                display: none;
+            }
+            
+            /* 5 table buttons per row on mobile */
+            .table-selector {
+                grid-template-columns: repeat(5, 1fr);
+                max-height: 120px;
+                padding: 6px;
+                gap: 3px;
+            }
+            
+            .table-btn {
+                font-size: 0.85rem;
+                padding: 6px 2px;
+            }
+            
+            .mobile-dropdown-btn {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .mobile-dropdown-content {
+                padding: 10px;
+                max-height: 200px;
+                overflow-y: auto;
+            }
+            
+            .mobile-dropdown-content .table-selector {
+                max-height: none;
+                overflow-y: visible;
+            }
+            
+            .limit-info {
+                margin-top: 8px;
+                padding: 4px;
+                font-size: 0.8rem;
             }
         }
         
-        @media (max-height: 800px) {
+        @media (max-width: 480px) {
+            .question-item,
+            .reverse-question-item,
+            .answer-item,
+            .reverse-answer-item {
+                font-size: 2rem;
+            }
+            
             .question-area {
-                height: 240px;
+                height: 200px;
             }
             
             .display-container {
+                height: 125px;
+            }
+            
+            .show-answer-btn {
+                font-size: 1rem;
+                padding: 12px;
+            }
+            
+            .game-header {
+                padding: 6px 10px;
+            }
+            
+            .header-title {
+                font-size: 0.9rem;
+            }
+            
+            .game-tab {
+                padding: 5px 8px;
+                font-size: 0.75rem;
+                min-width: 58px;
+                height: 30px;
+            }
+            
+            .table-btn {
+                font-size: 0.8rem;
+                padding: 5px 2px;
+            }
+            
+            /* Adjust dropdown for very small screens */
+            .dropdown-menu {
+                top: 55px;
+                right: 5px;
+                min-width: 220px;
+            }
+        }
+        
+        @media (max-height: 700px) and (orientation: landscape) {
+            .game-header {
+                padding: 6px 12px;
+            }
+            
+            .question-area {
                 height: 180px;
             }
             
-            .question-item, .answer-item, .reverse-question-item, .reverse-answer-item {
-                font-size: 2.8rem;
+            .display-container {
+                height: 110px;
+            }
+            
+            .question-item,
+            .reverse-question-item,
+            .answer-item,
+            .reverse-answer-item {
+                font-size: 1.8rem;
             }
             
             .button-container {
@@ -675,160 +729,93 @@
             }
             
             .show-answer-btn {
-                padding: 12px;
+                padding: 10px;
+                font-size: 0.95rem;
             }
             
-            .progress-card {
-                padding: 20px;
+            .table-selector {
+                max-height: 100px;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .table-btn,
+            .game-tab,
+            .show-answer-btn,
+            .dropdown-btn,
+            .hamburger-icon,
+            .mobile-dropdown-btn {
+                cursor: default;
+            }
+            
+            .table-btn:active,
+            .game-tab:active,
+            .show-answer-btn:active,
+            .dropdown-btn:active,
+            .hamburger-icon:active,
+            .mobile-dropdown-btn:active {
+                transform: scale(0.98);
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Fixed Header -->
         <div class="game-header">
             <div class="header-left">
                 <div class="header-title">
-                    <i class="fas fa-gamepad"></i> GAME CONTROLS
+                    <i class="fas fa-gamepad"></i> GAME
                 </div>
                 <div class="hamburger-menu">
                     <i class="fas fa-bars hamburger-icon" id="hamburger-icon"></i>
-                    <div class="dropdown-menu" id="limit-dropdown">
+                    <div class="dropdown-menu" id="limit-dropdown" onclick="event.stopPropagation()">
                         <div class="dropdown-title">
-                            <i class="fas fa-sliders-h"></i> SET LIMITS
+                            <i class="fas fa-sliders-h"></i> LIMITS
                         </div>
-                        <div class="dropdown-item">
+                        <div class="dropdown-item" onclick="event.stopPropagation()">
                             <div class="dropdown-label">From:</div>
-                            <input type="number" class="dropdown-input" id="global-min-limit" value="1" min="1" max="20">
+                            <input type="number" class="dropdown-input" id="global-min-limit" value="1" min="1" max="20" onclick="event.stopPropagation()" onfocus="event.stopPropagation()">
                         </div>
-                        <div class="dropdown-item">
+                        <div class="dropdown-item" onclick="event.stopPropagation()">
                             <div class="dropdown-label">To:</div>
-                            <input type="number" class="dropdown-input" id="global-max-limit" value="12" min="1" max="20">
+                            <input type="number" class="dropdown-input" id="global-max-limit" value="12" min="1" max="20" onclick="event.stopPropagation()" onfocus="event.stopPropagation()">
                         </div>
-                        <button class="dropdown-btn" id="global-set-limit">
-                            <i class="fas fa-check"></i> APPLY TO BOTH GAMES
+                        <button class="dropdown-btn" id="global-set-limit" onclick="event.stopPropagation()">
+                            <i class="fas fa-check"></i> APPLY
                         </button>
                     </div>
                 </div>
             </div>
             
+            <!-- Flash and Random buttons in same line - perfectly aligned -->
             <div class="game-tabs">
-                <button class="game-tab active" data-game="random">RANDOM GAME</button>
-                <button class="game-tab" data-game="flash">FLASH GAME</button>
+                <button class="game-tab active" data-game="flash">FLASH</button>
+                <button class="game-tab" data-game="random">RANDOM</button>
             </div>
         </div>
         
         <div class="game-content">
-            <!-- Random Game Section -->
-            <div class="game-type active" id="random-game">
-                <div class="game-section">
-                    <div class="game-instruction">
-                        <i class="fas fa-info-circle"></i> Click multiple tables to select them. Questions will be random from selected tables!
-                    </div>
-                    
-                    <div class="table-selector-container">
-                        <div class="table-selector-label">
-                            <i class="fas fa-check-square"></i> Select Tables (Click to select multiple):
-                        </div>
-                        <div class="table-selector" id="random-table-selector">
-                            <!-- Table buttons will be generated dynamically from 2-20 -->
-                        </div>
-                        <div class="selection-info" id="selected-tables-info">Selected: 11</div>
-                    </div>
-                    
-                    <div class="question-area">
-                        <div class="display-container">
-                            <div class="question-wrapper" id="random-question-wrapper">
-                                <div class="question-item" id="random-main-question">3 × 9 = ?</div>
-                                <div class="reverse-question-item" id="random-reverse-question">9 × 3 = ?</div>
-                            </div>
-                            
-                            <div class="answer-wrapper" id="random-answer-wrapper">
-                                <div class="answer-item" id="random-main-answer">3 × 9 = 27</div>
-                                <div class="reverse-answer-item" id="random-reverse-answer">9 × 3 = 27</div>
-                            </div>
-                        </div>
-                        
-                        <div class="button-container">
-                            <button class="show-answer-btn" id="random-show-answer-btn">
-                                <i class="fas fa-eye"></i> SHOW ANSWER
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="progress-section">
-                    <h2 class="panel-title"><i class="fas fa-chart-line"></i> PROGRESS TRACKER</h2>
-                    
-                    <div class="progress-card">
-                        <div class="progress-title">Your Stats</div>
-                        
-                        <div class="progress-bar-container">
-                            <div class="progress-bar-fill" id="random-overall-progress"></div>
-                        </div>
-                        
-                        <div class="stats-container">
-                            <div class="stat-item">
-                                <div class="stat-icon" style="color: #4CAF50;">
-                                    <i class="fas fa-check-circle"></i>
-                                </div>
-                                <div class="stat-label">CORRECT</div>
-                                <div class="stat-value" id="random-progress-correct">0</div>
-                            </div>
-                            
-                            <div class="stat-item">
-                                <div class="stat-icon" style="color: #f44336;">
-                                    <i class="fas fa-times-circle"></i>
-                                </div>
-                                <div class="stat-label">INCORRECT</div>
-                                <div class="stat-value" id="random-progress-incorrect">0</div>
-                            </div>
-                            
-                            <div class="stat-item">
-                                <div class="stat-icon" style="color: #2575fc;">
-                                    <i class="fas fa-star"></i>
-                                </div>
-                                <div class="stat-label">SCORE</div>
-                                <div class="stat-value" id="random-progress-score">0</div>
-                            </div>
-                            
-                            <div class="stat-item">
-                                <div class="stat-icon" style="color: #FF9800;">
-                                    <i class="fas fa-question-circle"></i>
-                                </div>
-                                <div class="stat-label">QUESTIONS</div>
-                                <div class="stat-value" id="random-progress-attempted">0</div>
-                            </div>
-                        </div>
-                        
-                        <div class="current-info-display">
-                            <div class="current-info-label">ACTIVE LIMITS</div>
-                            <div class="current-info-value" id="random-current-limit">1 to 12</div>
-                        </div>
-                        
-                        <div class="completion-message" id="random-completion-message">
-                            🎉 Great job! Keep practicing!
-                        </div>
-                    </div>
-                    
-                    <div style="margin-top: auto; text-align: center; font-size: 1rem; color: #666; padding: 15px;">
-                        <i class="fas fa-lightbulb" style="color: #FF9800;"></i>
-                        <span style="margin-left: 8px;">Practice both ways to master multiplication!</span>
-                    </div>
-                </div>
-            </div>
-            
             <!-- Flash Game Section -->
-            <div class="game-type" id="flash-game">
-                <div class="game-section" style="flex: 1;">
-                    <div class="game-instruction">
-                        <i class="fas fa-info-circle"></i> Click "Show Answer" to reveal, then "Next Question" to continue!
+            <div class="game-type active" id="flash-game">
+                <div class="game-section">
+                    <!-- Mobile Dropdown for Flash Game -->
+                    <div class="mobile-table-dropdown">
+                        <button class="mobile-dropdown-btn" id="flash-mobile-dropdown-btn">
+                            <i class="fas fa-table"></i> TABLES <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="mobile-dropdown-content" id="flash-mobile-table-selector">
+                            <!-- Mobile table buttons will be generated here with 5 per row -->
+                            <div class="table-selector" style="grid-template-columns: repeat(5, 1fr);"></div>
+                        </div>
                     </div>
                     
-                    <div class="table-selector-container">
-                        <div class="table-selector-label">Select Table:</div>
+                    <!-- Desktop Table Selector -->
+                    <div class="table-selector-container desktop-table-selector" id="flash-desktop-selector">
+                        <div class="table-selector-label">Tables:</div>
                         <div class="table-selector" id="flash-table-selector">
-                            <!-- Table buttons will be generated dynamically from 2-20 -->
+                            <!-- Table buttons will be generated dynamically from 2-20 (5 per row) -->
                         </div>
                     </div>
                     
@@ -847,9 +834,64 @@
                         
                         <div class="button-container">
                             <button class="show-answer-btn" id="flash-show-answer-btn">
-                                <i class="fas fa-eye"></i> SHOW ANSWER
+                                <i class="fas fa-eye"></i> SHOW <span class="spacebar-hint">(SPACE)</span>
                             </button>
                         </div>
+                    </div>
+                    
+                    <div class="limit-info">
+                        <i class="fas fa-sliders-h"></i> <span id="flash-current-limit">1-12</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Random Game Section -->
+            <div class="game-type" id="random-game">
+                <div class="game-section">
+                    <!-- Mobile Dropdown for Random Game -->
+                    <div class="mobile-table-dropdown">
+                        <button class="mobile-dropdown-btn" id="random-mobile-dropdown-btn">
+                            <i class="fas fa-table"></i> TABLES <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="mobile-dropdown-content" id="random-mobile-table-selector">
+                            <!-- Mobile table buttons will be generated here with 5 per row -->
+                            <div class="table-selector" style="grid-template-columns: repeat(5, 1fr);"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Table Selector -->
+                    <div class="table-selector-container desktop-table-selector" id="random-desktop-selector">
+                        <div class="table-selector-label">
+                            <i class="fas fa-check-square"></i> Tables:
+                        </div>
+                        <div class="table-selector" id="random-table-selector">
+                            <!-- Table buttons will be generated dynamically from 2-20 (5 per row) -->
+                        </div>
+                        <div class="selection-info" id="selected-tables-info">11</div>
+                    </div>
+                    
+                    <div class="question-area">
+                        <div class="display-container">
+                            <div class="question-wrapper" id="random-question-wrapper">
+                                <div class="question-item" id="random-main-question">3 × 9 = ?</div>
+                                <div class="reverse-question-item" id="random-reverse-question">9 × 3 = ?</div>
+                            </div>
+                            
+                            <div class="answer-wrapper" id="random-answer-wrapper">
+                                <div class="answer-item" id="random-main-answer">3 × 9 = 27</div>
+                                <div class="reverse-answer-item" id="random-reverse-answer">9 × 3 = 27</div>
+                            </div>
+                        </div>
+                        
+                        <div class="button-container">
+                            <button class="show-answer-btn" id="random-show-answer-btn">
+                                <i class="fas fa-eye"></i> SHOW <span class="spacebar-hint">(SPACE)</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="limit-info">
+                        <i class="fas fa-sliders-h"></i> <span id="random-current-limit">1-12</span>
                     </div>
                 </div>
             </div>
@@ -865,7 +907,7 @@
         
         // Random Game State
         const randomGameState = {
-            selectedTables: new Set([11]), // Default selected table
+            selectedTables: new Set([11]),
             currentTable: 11,
             currentMultiplier: 1,
             score: 0,
@@ -882,20 +924,33 @@
             isAnswerShown: false
         };
         
-        // DOM Elements - Game Tabs
+        // DOM Elements
         const gameTabs = document.querySelectorAll('.game-tab');
-        const randomGameSection = document.getElementById('random-game');
         const flashGameSection = document.getElementById('flash-game');
-        
-        // DOM Elements - Hamburger Menu
+        const randomGameSection = document.getElementById('random-game');
         const hamburgerIcon = document.getElementById('hamburger-icon');
         const limitDropdown = document.getElementById('limit-dropdown');
         const globalMinLimit = document.getElementById('global-min-limit');
         const globalMaxLimit = document.getElementById('global-max-limit');
         const globalSetLimit = document.getElementById('global-set-limit');
         
-        // DOM Elements - Random Game
+        // Flash Game Elements
+        const flashTableSelector = document.getElementById('flash-table-selector');
+        const flashMobileSelector = document.getElementById('flash-mobile-table-selector');
+        const flashMobileBtn = document.getElementById('flash-mobile-dropdown-btn');
+        const flashQuestionWrapper = document.getElementById('flash-question-wrapper');
+        const flashAnswerWrapper = document.getElementById('flash-answer-wrapper');
+        const flashMainQuestion = document.getElementById('flash-main-question');
+        const flashReverseQuestion = document.getElementById('flash-reverse-question');
+        const flashMainAnswer = document.getElementById('flash-main-answer');
+        const flashReverseAnswer = document.getElementById('flash-reverse-answer');
+        const flashShowAnswerBtn = document.getElementById('flash-show-answer-btn');
+        const flashCurrentLimit = document.getElementById('flash-current-limit');
+        
+        // Random Game Elements
         const randomTableSelector = document.getElementById('random-table-selector');
+        const randomMobileSelector = document.getElementById('random-mobile-table-selector');
+        const randomMobileBtn = document.getElementById('random-mobile-dropdown-btn');
         const randomQuestionWrapper = document.getElementById('random-question-wrapper');
         const randomAnswerWrapper = document.getElementById('random-answer-wrapper');
         const randomMainQuestion = document.getElementById('random-main-question');
@@ -904,52 +959,78 @@
         const randomReverseAnswer = document.getElementById('random-reverse-answer');
         const randomShowAnswerBtn = document.getElementById('random-show-answer-btn');
         const randomSelectedInfo = document.getElementById('selected-tables-info');
-        
-        // DOM Elements - Random Game Progress Card
-        const randomProgressCorrect = document.getElementById('random-progress-correct');
-        const randomProgressIncorrect = document.getElementById('random-progress-incorrect');
-        const randomProgressScore = document.getElementById('random-progress-score');
-        const randomProgressAttempted = document.getElementById('random-progress-attempted');
-        const randomOverallProgress = document.getElementById('random-overall-progress');
         const randomCurrentLimit = document.getElementById('random-current-limit');
-        const randomCompletionMessage = document.getElementById('random-completion-message');
-        
-        // DOM Elements - Flash Game
-        const flashTableSelector = document.getElementById('flash-table-selector');
-        const flashQuestionWrapper = document.getElementById('flash-question-wrapper');
-        const flashAnswerWrapper = document.getElementById('flash-answer-wrapper');
-        const flashMainQuestion = document.getElementById('flash-main-question');
-        const flashReverseQuestion = document.getElementById('flash-reverse-question');
-        const flashMainAnswer = document.getElementById('flash-main-answer');
-        const flashReverseAnswer = document.getElementById('flash-reverse-answer');
-        const flashShowAnswerBtn = document.getElementById('flash-show-answer-btn');
         
         // Initialize the games
         function initGames() {
-            // Generate table buttons for both games
             generateTableButtons();
-            
-            // Initialize Random Game
-            initRandomGame();
-            
-            // Initialize Flash Game
             initFlashGame();
-            
-            // Set active game tab
-            switchGame('random');
-            
-            // Setup hamburger menu
+            initRandomGame();
+            switchGame('flash');
             setupHamburgerMenu();
+            setupSpacebarListener();
+            setupMobileDropdowns();
+            
+            // Set initial limit displays
+            flashCurrentLimit.textContent = `${globalLimits.minLimit}-${globalLimits.maxLimit}`;
+            randomCurrentLimit.textContent = `${globalLimits.minLimit}-${globalLimits.maxLimit}`;
         }
         
-        // Setup hamburger menu
+        // Setup mobile dropdowns
+        function setupMobileDropdowns() {
+            // Flash mobile dropdown
+            flashMobileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('flash-mobile-table-selector').classList.toggle('show');
+            });
+            
+            // Random mobile dropdown
+            randomMobileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.getElementById('random-mobile-table-selector').classList.toggle('show');
+            });
+            
+            // Close mobile dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!flashMobileBtn.contains(e.target)) {
+                    document.getElementById('flash-mobile-table-selector').classList.remove('show');
+                }
+                if (!randomMobileBtn.contains(e.target)) {
+                    document.getElementById('random-mobile-table-selector').classList.remove('show');
+                }
+            });
+        }
+        
+        // Setup spacebar listener
+        function setupSpacebarListener() {
+            document.addEventListener('keydown', (e) => {
+                // Check if spacebar is pressed and not in an input field
+                if (e.code === 'Space' && document.activeElement?.tagName !== 'INPUT') {
+                    e.preventDefault(); // Prevent page scroll
+                    
+                    // Trigger the active game's button
+                    if (flashGameSection.classList.contains('active')) {
+                        flashShowAnswerBtn.click();
+                    } else if (randomGameSection.classList.contains('active')) {
+                        randomShowAnswerBtn.click();
+                    }
+                }
+            });
+        }
+        
+        // Setup hamburger menu - Fixed to stay open when interacting with inputs
         function setupHamburgerMenu() {
             hamburgerIcon.addEventListener('click', (e) => {
                 e.stopPropagation();
                 limitDropdown.classList.toggle('show');
             });
             
-            // Close dropdown when clicking outside
+            // Prevent dropdown from closing when clicking inside
+            limitDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+            
+            // Close dropdown only when clicking outside
             document.addEventListener('click', (e) => {
                 if (!hamburgerIcon.contains(e.target) && !limitDropdown.contains(e.target)) {
                     limitDropdown.classList.remove('show');
@@ -957,33 +1038,50 @@
             });
             
             // Set global limits
-            globalSetLimit.addEventListener('click', () => {
+            globalSetLimit.addEventListener('click', (e) => {
+                e.stopPropagation();
                 const min = parseInt(globalMinLimit.value);
                 const max = parseInt(globalMaxLimit.value);
                 
                 if (min < 1 || max > 20 || min > max) {
-                    alert('Please enter valid limits (Min must be between 1-20, Max must be greater than Min)');
+                    alert('Please enter valid limits');
                     return;
                 }
                 
                 globalLimits.minLimit = min;
                 globalLimits.maxLimit = max;
                 
-                // Update display
-                randomCurrentLimit.textContent = `${min} to ${max}`;
+                // Update limit displays
+                flashCurrentLimit.textContent = `${min}-${max}`;
+                randomCurrentLimit.textContent = `${min}-${max}`;
                 
-                // Generate new questions for both games
-                generateRandomQuestion();
                 generateFlashQuestion();
-                
-                // Close dropdown
-                limitDropdown.classList.remove('show');
+                generateRandomQuestion();
             });
         }
         
-        // Generate table buttons from 2 to 20
+        // Generate table buttons from 2 to 20 (5 per row)
         function generateTableButtons() {
-            // Random Game buttons
+            // Flash Game buttons (desktop)
+            for (let i = 2; i <= 20; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'table-btn flash-table-btn';
+                btn.dataset.table = i;
+                btn.textContent = i;
+                flashTableSelector.appendChild(btn);
+            }
+            
+            // Flash Game buttons (mobile)
+            const flashMobileContainer = flashMobileSelector.querySelector('.table-selector');
+            for (let i = 2; i <= 20; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'table-btn flash-table-btn-mobile';
+                btn.dataset.table = i;
+                btn.textContent = i;
+                flashMobileContainer.appendChild(btn);
+            }
+            
+            // Random Game buttons (desktop)
             for (let i = 2; i <= 20; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'table-btn random-table-btn';
@@ -992,26 +1090,49 @@
                 randomTableSelector.appendChild(btn);
             }
             
-            // Flash Game buttons
+            // Random Game buttons (mobile)
+            const randomMobileContainer = randomMobileSelector.querySelector('.table-selector');
             for (let i = 2; i <= 20; i++) {
                 const btn = document.createElement('button');
-                btn.className = 'table-btn flash-table-btn';
+                btn.className = 'table-btn random-table-btn-mobile';
                 btn.dataset.table = i;
                 btn.textContent = i;
-                flashTableSelector.appendChild(btn);
+                randomMobileContainer.appendChild(btn);
             }
+        }
+        
+        // Initialize Flash Game
+        function initFlashGame() {
+            const flashTableBtns = document.querySelectorAll('.flash-table-btn, .flash-table-btn-mobile');
+            
+            flashTableBtns.forEach(btn => {
+                if (parseInt(btn.dataset.table) === flashGameState.currentTable) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+                
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeFlashTable(btn.dataset.table);
+                    
+                    // Close mobile dropdown if open
+                    document.getElementById('flash-mobile-table-selector').classList.remove('show');
+                });
+            });
+            
+            generateFlashQuestion();
+            flashShowAnswerBtn.addEventListener('click', showFlashAnswer);
         }
         
         // Initialize Random Game
         function initRandomGame() {
-            // Get all random game table buttons
-            const randomTableBtns = document.querySelectorAll('.random-table-btn');
+            const randomTableBtns = document.querySelectorAll('.random-table-btn, .random-table-btn-mobile');
             
-            // Set initial selected table (11)
             randomGameState.selectedTables.clear();
             randomGameState.selectedTables.add(11);
             
-            // Set active class for selected tables
             randomTableBtns.forEach(btn => {
                 const tableNum = parseInt(btn.dataset.table);
                 if (randomGameState.selectedTables.has(tableNum)) {
@@ -1020,210 +1141,128 @@
                     btn.classList.remove('selected');
                 }
                 
-                // Add click event for multiple selection
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
+                    e.stopPropagation();
                     const tableNum = parseInt(btn.dataset.table);
                     
                     if (randomGameState.selectedTables.has(tableNum)) {
-                        // Don't allow deselecting if it's the only selected table
                         if (randomGameState.selectedTables.size > 1) {
                             randomGameState.selectedTables.delete(tableNum);
-                            btn.classList.remove('selected');
+                            
+                            // Update all buttons with same table number
+                            document.querySelectorAll(`.random-table-btn[data-table="${tableNum}"], .random-table-btn-mobile[data-table="${tableNum}"]`).forEach(b => {
+                                b.classList.remove('selected');
+                            });
                         }
                     } else {
                         randomGameState.selectedTables.add(tableNum);
-                        btn.classList.add('selected');
+                        
+                        // Update all buttons with same table number
+                        document.querySelectorAll(`.random-table-btn[data-table="${tableNum}"], .random-table-btn-mobile[data-table="${tableNum}"]`).forEach(b => {
+                            b.classList.add('selected');
+                        });
                     }
                     
-                    // Update selected tables info
                     updateSelectedTablesInfo();
-                    
-                    // Generate new question with updated selection
                     generateRandomQuestion();
+                    
+                    // Close mobile dropdown if open
+                    document.getElementById('random-mobile-table-selector').classList.remove('show');
                 });
             });
             
-            // Update selected tables info
             updateSelectedTablesInfo();
-            
-            // Update progress card
-            updateRandomProgress();
-            
-            // Generate the first question
             generateRandomQuestion();
-            
-            // Set show answer button
             randomShowAnswerBtn.addEventListener('click', showRandomAnswer);
         }
         
-        // Update selected tables info display
+        // Update selected tables info
         function updateSelectedTablesInfo() {
             const selectedArray = Array.from(randomGameState.selectedTables).sort((a, b) => a - b);
-            let displayText = 'Selected: ';
-            
-            if (selectedArray.length > 5) {
-                displayText += selectedArray.slice(0, 5).join(', ') + ` +${selectedArray.length - 5} more`;
-            } else {
-                displayText += selectedArray.join(', ');
-            }
-            
-            randomSelectedInfo.textContent = displayText;
+            randomSelectedInfo.textContent = selectedArray.join(', ');
         }
         
-        // Initialize Flash Game
-        function initFlashGame() {
-            // Get all flash game table buttons
-            const flashTableBtns = document.querySelectorAll('.flash-table-btn');
-            
-            // Set active table button
-            flashTableBtns.forEach(btn => {
-                if (parseInt(btn.dataset.table) === flashGameState.currentTable) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-                
-                // Add event listener for single selection
-                btn.addEventListener('click', () => {
-                    changeFlashTable(btn.dataset.table);
-                });
-            });
-            
-            // Generate the first flash question
-            generateFlashQuestion();
-            
-            // Set show answer button
-            flashShowAnswerBtn.addEventListener('click', showFlashAnswer);
-        }
-        
-        // Generate a random question for Random Game
-        function generateRandomQuestion() {
-            // Get array of selected tables
-            const selectedTables = Array.from(randomGameState.selectedTables);
-            
-            if (selectedTables.length === 0) {
-                // Fallback to table 11 if no tables selected
-                randomGameState.selectedTables.add(11);
-                selectedTables.push(11);
-            }
-            
-            // Pick random table from selected tables
-            const randomTableIndex = Math.floor(Math.random() * selectedTables.length);
-            const table = selectedTables[randomTableIndex];
-            randomGameState.currentTable = table;
-            
-            // Generate random multiplier within global limits
-            const multiplier = Math.floor(Math.random() * (globalLimits.maxLimit - globalLimits.minLimit + 1)) + globalLimits.minLimit;
-            
-            randomGameState.currentMultiplier = multiplier;
-            
-            // Update main question (table × multiplier)
-            randomMainQuestion.textContent = `${table} × ${multiplier} = ?`;
-            
-            // Update reverse question (multiplier × table) - SAME DESIGN as main question
-            randomReverseQuestion.textContent = `${multiplier} × ${table} = ?`;
-            
-            // Update answers
-            const answer = table * multiplier;
-            randomMainAnswer.textContent = `${table} × ${multiplier} = ${answer}`;
-            randomReverseAnswer.textContent = `${multiplier} × ${table} = ${answer}`;
-            
-            // Reset answer shown state
-            randomGameState.isAnswerShown = false;
-            randomAnswerWrapper.style.display = 'none';
-            randomQuestionWrapper.style.display = 'block';
-            randomShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW ANSWER';
-        }
-        
-        // Generate a new question for Flash Game
+        // Generate Flash Game question
         function generateFlashQuestion() {
-            // Generate random multiplier within global limits
             const multiplier = Math.floor(Math.random() * (globalLimits.maxLimit - globalLimits.minLimit + 1)) + globalLimits.minLimit;
             
             flashGameState.currentMultiplier = multiplier;
             const table = flashGameState.currentTable;
             
-            // Update main question (table × multiplier)
             flashMainQuestion.textContent = `${table} × ${multiplier} = ?`;
-            
-            // Update reverse question (multiplier × table) - SAME DESIGN as main question
             flashReverseQuestion.textContent = `${multiplier} × ${table} = ?`;
             
-            // Update answers
             const answer = table * multiplier;
             flashMainAnswer.textContent = `${table} × ${multiplier} = ${answer}`;
             flashReverseAnswer.textContent = `${multiplier} × ${table} = ${answer}`;
             
-            // Reset answer shown state
             flashGameState.isAnswerShown = false;
             flashAnswerWrapper.style.display = 'none';
             flashQuestionWrapper.style.display = 'block';
-            flashShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW ANSWER';
+            flashShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW <span class="spacebar-hint">(SPACE)</span>';
         }
         
-        // Show answer in Random Game
-        function showRandomAnswer() {
-            if (!randomGameState.isAnswerShown) {
-                // Show answers and hide questions
-                randomQuestionWrapper.style.display = 'none';
-                randomAnswerWrapper.style.display = 'block';
-                
-                // Change button to "Next Question"
-                randomShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT QUESTION';
-                randomGameState.isAnswerShown = true;
-            } else {
-                // Generate next question
-                generateRandomQuestion();
+        // Generate Random Game question
+        function generateRandomQuestion() {
+            const selectedTables = Array.from(randomGameState.selectedTables);
+            
+            if (selectedTables.length === 0) {
+                randomGameState.selectedTables.add(11);
+                selectedTables.push(11);
             }
+            
+            const randomTableIndex = Math.floor(Math.random() * selectedTables.length);
+            const table = selectedTables[randomTableIndex];
+            randomGameState.currentTable = table;
+            
+            const multiplier = Math.floor(Math.random() * (globalLimits.maxLimit - globalLimits.minLimit + 1)) + globalLimits.minLimit;
+            
+            randomGameState.currentMultiplier = multiplier;
+            
+            randomMainQuestion.textContent = `${table} × ${multiplier} = ?`;
+            randomReverseQuestion.textContent = `${multiplier} × ${table} = ?`;
+            
+            const answer = table * multiplier;
+            randomMainAnswer.textContent = `${table} × ${multiplier} = ${answer}`;
+            randomReverseAnswer.textContent = `${multiplier} × ${table} = ${answer}`;
+            
+            randomGameState.isAnswerShown = false;
+            randomAnswerWrapper.style.display = 'none';
+            randomQuestionWrapper.style.display = 'block';
+            randomShowAnswerBtn.innerHTML = '<i class="fas fa-eye"></i> SHOW <span class="spacebar-hint">(SPACE)</span>';
         }
         
         // Show answer in Flash Game
         function showFlashAnswer() {
             if (!flashGameState.isAnswerShown) {
-                // Show answers and hide questions
                 flashQuestionWrapper.style.display = 'none';
                 flashAnswerWrapper.style.display = 'block';
-                
-                // Change button to "Next Question"
-                flashShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT QUESTION';
+                flashShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT <span class="spacebar-hint">(SPACE)</span>';
                 flashGameState.isAnswerShown = true;
             } else {
-                // Generate next question
                 generateFlashQuestion();
             }
         }
         
-        // Update progress card for Random Game
-        function updateRandomProgress() {
-            randomProgressCorrect.textContent = randomGameState.correctAnswers;
-            randomProgressIncorrect.textContent = randomGameState.incorrectAnswers;
-            randomProgressScore.textContent = randomGameState.score;
-            randomProgressAttempted.textContent = randomGameState.totalQuestions;
-            
-            // Update progress bar (based on correct answers)
-            const progressPercentage = Math.min(100, (randomGameState.correctAnswers / 10) * 10);
-            randomOverallProgress.style.width = `${progressPercentage}%`;
-            
-            // Add animation to stats
-            const stats = [randomProgressCorrect, randomProgressIncorrect, randomProgressScore];
-            stats.forEach(stat => {
-                if (stat) {
-                    stat.style.transform = 'scale(1.2)';
-                    setTimeout(() => {
-                        stat.style.transform = 'scale(1)';
-                        stat.style.transition = 'transform 0.3s';
-                    }, 200);
-                }
-            });
+        // Show answer in Random Game
+        function showRandomAnswer() {
+            if (!randomGameState.isAnswerShown) {
+                randomQuestionWrapper.style.display = 'none';
+                randomAnswerWrapper.style.display = 'block';
+                randomShowAnswerBtn.innerHTML = '<i class="fas fa-forward"></i> NEXT <span class="spacebar-hint">(SPACE)</span>';
+                randomGameState.isAnswerShown = true;
+            } else {
+                generateRandomQuestion();
+            }
         }
         
-        // Change table in Flash Game
+        // Change Flash Game table
         function changeFlashTable(table) {
             flashGameState.currentTable = parseInt(table);
             
-            // Update active button
-            document.querySelectorAll('.flash-table-btn').forEach(btn => {
+            // Update all flash table buttons
+            document.querySelectorAll('.flash-table-btn, .flash-table-btn-mobile').forEach(btn => {
                 if (parseInt(btn.dataset.table) === flashGameState.currentTable) {
                     btn.classList.add('active');
                 } else {
@@ -1231,11 +1270,10 @@
                 }
             });
             
-            // Generate new question
             generateFlashQuestion();
         }
         
-        // Switch between game types
+        // Switch between games
         function switchGame(gameType) {
             gameTabs.forEach(tab => {
                 if (tab.dataset.game === gameType) {
@@ -1245,67 +1283,50 @@
                 }
             });
             
-            if (gameType === 'random') {
-                randomGameSection.classList.add('active');
-                flashGameSection.classList.remove('active');
-            } else {
-                randomGameSection.classList.remove('active');
+            if (gameType === 'flash') {
                 flashGameSection.classList.add('active');
+                randomGameSection.classList.remove('active');
+            } else {
+                flashGameSection.classList.remove('active');
+                randomGameSection.classList.add('active');
             }
         }
         
-        // Event Listeners for answer checking in Random Game
+        // Answer click handlers for Random Game
         randomMainAnswer.addEventListener('click', () => {
             if (randomGameState.isAnswerShown) {
-                // Count as correct if user acknowledges the answer
                 randomGameState.correctAnswers++;
                 randomGameState.score += 10;
                 randomGameState.totalQuestions++;
-                updateRandomProgress();
                 createConfetti();
-                
-                // Show completion message
-                randomCompletionMessage.style.display = 'block';
-                setTimeout(() => {
-                    randomCompletionMessage.style.display = 'none';
-                }, 2000);
             }
         });
         
-        // Also allow clicking on reverse answer
         randomReverseAnswer.addEventListener('click', () => {
             if (randomGameState.isAnswerShown) {
-                // Count as correct if user acknowledges the answer
                 randomGameState.correctAnswers++;
                 randomGameState.score += 10;
                 randomGameState.totalQuestions++;
-                updateRandomProgress();
                 createConfetti();
-                
-                // Show completion message
-                randomCompletionMessage.style.display = 'block';
-                setTimeout(() => {
-                    randomCompletionMessage.style.display = 'none';
-                }, 2000);
             }
         });
         
-        // Create confetti effect
+        // Create confetti
         function createConfetti() {
             const colors = ['#6a11cb', '#2575fc', '#FFD700', '#4CAF50', '#FF9800'];
             
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 15; i++) {
                 const confetti = document.createElement('div');
                 confetti.className = 'confetti';
                 confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                 confetti.style.left = Math.random() * 100 + 'vw';
                 confetti.style.top = '-20px';
-                confetti.style.width = (Math.random() * 10 + 5) + 'px';
-                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                confetti.style.width = (Math.random() * 8 + 3) + 'px';
+                confetti.style.height = (Math.random() * 8 + 3) + 'px';
                 
                 document.body.appendChild(confetti);
                 
-                const animationDuration = Math.random() * 2000 + 1000;
+                const animationDuration = Math.random() * 1500 + 800;
                 const animation = confetti.animate([
                     { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
                     { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
@@ -1320,14 +1341,14 @@
             }
         }
         
-        // Tab switching event listeners
+        // Tab switching
         gameTabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 switchGame(tab.dataset.game);
             });
         });
         
-        // Initialize the game
+        // Initialize
         document.addEventListener('DOMContentLoaded', initGames);
     </script>
 </body>
